@@ -23,10 +23,6 @@ CREATIVE TECHNOLOGIST | FUTURE JAVA BACKEND ENGINEER<br><br>• Creative Directo
 
 <a href="https://github.com/shreejitdas/TO-DO"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/map-card?username=shreejitdas&i=0&r=TO-DO&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/map-card?username=shreejitdas&i=0&r=TO-DO&mode=dark&v=2026-11-11" width="49%" alt="TO-DO: " /></picture></a> <a href="https://github.com/shreejitdas/MUSIC-PLAYER"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/map-card?username=shreejitdas&i=1&r=MUSIC-PLAYER&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/map-card?username=shreejitdas&i=1&r=MUSIC-PLAYER&mode=dark&v=2026-11-11" width="49%" alt="MUSIC-PLAYER: " /></picture></a>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/atlas-log?username=shreejitdas&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/atlas-log?username=shreejitdas&mode=dark&v=2026-11-11" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
-</picture>
 
 <!-- Snake Game Repo View -->
 
