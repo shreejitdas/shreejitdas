@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=32&duration=2500&pause=800&color=0E75B6&center=true&vCenter=true&width=900&lines=SHREEJIT+DAS;Full+Stack+Developer;React+%7C+Next.js+%7C+Node.js+%7C+TypeScript;DataAnalytics+Enthusiast;Tech+Lead+%7C+Freelancer" />
+<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=32&duration=2500&pause=800&color=0E75B6&center=true&vCenter=true&width=900&lines=SHREEJIT+DAS;Full+Stack+Developer;React+%7C+JAVA+%7C+Node.js+%7C+TypeScript;Data+Analytics+Enthusiast;" />
 
 
 
@@ -15,6 +15,7 @@
   <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/map-legend?username=shreejitdas&mode=light&v=2026-11-11" />
   <img src="https://www.gitskins.com/api/section/map-legend?username=shreejitdas&mode=dark&v=2026-11-11" width="100%" alt="Languages on the map" />
 </picture>
+
 
 #  About Me:
 CREATIVE TECHNOLOGIST | FUTURE JAVA BACKEND ENGINEER<br><br>• Creative Director @ FIEM ACM Student Chapter<br>• B.Tech CSE '28<br>• Aspiring Java Backend Developer<br>• Full Stack Development<br>• React · Node.js · Java<br>• Creative Strategy & Community Building
