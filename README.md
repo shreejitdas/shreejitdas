@@ -3,7 +3,7 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=32&duration=2500&pause=800&color=0E75B6&center=true&vCenter=true&width=900&lines=SHREEJIT+DAS;Full+Stack+Developer;React+%7C+Next.js+%7C+Node.js+%7C+TypeScript;DataAnalytics+Enthusiast;Tech+Lead+%7C+Freelancer" />
 
-<br><br>
+
 
 
 <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=shreejitdas"><picture>
