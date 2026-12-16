@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=32&duration=2500&pause=800&color=0E75B6&center=true&vCenter=true&width=900&lines=SHREEJIT+DAS;Full+Stack+Developer;React+%7C+Next.js+%7C+Node.js+%7C+TypeScript;Data Analytics+Enthusiast;Tech+Creative+%7C+Freelancer" />
+<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=32&duration=2500&pause=800&color=0E75B6&center=true&vCenter=true&width=900&lines=SHREEJIT+DAS;Full+Stack+Developer;React+%7C+Next.js+%7C+Node.js+%7C+TypeScript;Data Analytics+Enthusiast;Tech+Lead+%7C+Freelancer" />
 
 <br><br>
 
