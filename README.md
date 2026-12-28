@@ -30,8 +30,7 @@
 </p>
 
 # About Me:
-
-CREATIVE • CURIOUS • CONFIDENT | FUTURE JAVA BACKEND ENGINEER<br><br>
+• CURIOUS • CONFIDENT | ASPIRING JAVA BACKEND ENGINEER<br><br>
 • Creative Director @ FIEM ACM Student Chapter<br>
 • B.Tech CSE '28<br>
 • Aspiring Java Backend Developer<br>
