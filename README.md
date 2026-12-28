@@ -52,10 +52,37 @@ CREATIVE TECHNOLOGIST | FUTURE JAVA BACKEND ENGINEER<br><br>
 
 # 📊 GitHub Stats:
 
-![Shreejit's GitHub stats](https://github-readme-stats.shion.dev/api?username=shreejitdas&theme=shadow_green&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![GitHub contribution streak](https://streak-stats.demolab.com/?user=shreejitdas&theme=shadow_green&hide_border=false)<br/>
-![Most used languages](https://github-readme-stats.shion.dev/api/top-langs/?username=shreejitdas&theme=shadow_green&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+<h2 align="center">GitHub Stats</h2>
 
+<p align="center">
+
+  <img width="495" src="https://github-readme-stats.shion.dev/api?username=shreejitdas&show_icons=true&include_all_commits=true&count_private=true&icon_color=FF2038&ring_color=FF102A&card_width=495&bg_color=09090B&title_color=FF3347&text_color=F5F5F5&border_color=8B0D1B&border_radius=12" />
+
+  <br/>
+
+  <img width="495" src="https://streak-stats.demolab.com/?user=shreejitdas&background=09090B&border=8B0D1B&stroke=68101D&ring=FF102A&fire=FF2038&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=FF3347&sideLabels=FF4354&dates=D1C6CA&border_radius=12" />
+
+  <br/>
+
+  <img width="495" src="https://github-readme-stats.shion.dev/api/top-langs/?username=shreejitdas&layout=compact&card_width=495&bg_color=09090B&title_color=FF3347&text_color=F5F5F5&border_color=8B0D1B&border_radius=12" />
+
+</p>
+
+<h3 align="center">Repository Commits</h3>
+
+<p align="center">
+
+  <a href="https://github.com/shreejitdas/MUSIC-PLAYER">
+    <img src="https://img.shields.io/github/commit-activity/t/shreejitdas/MUSIC-PLAYER?style=for-the-badge&logo=github&logoColor=white&label=MUSIC-PLAYER&labelColor=121216&color=B30921" />
+  </a>
+
+  &nbsp;
+
+  <a href="https://github.com/shreejitdas/TO-DO">
+    <img src="https://img.shields.io/github/commit-activity/t/shreejitdas/TO-DO?style=for-the-badge&logo=github&logoColor=white&label=TO-DO&labelColor=121216&color=B30921" />
+  </a>
+
+</p>
 
 ### 📊 Repository Commits
 
