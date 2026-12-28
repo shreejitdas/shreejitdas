@@ -1,6 +1,12 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Inter&amp;weight=700&amp;size=32&amp;duration=2500&amp;pause=800&amp;color=0E75B6&amp;center=true&amp;vCenter=true&amp;width=900&amp;lines=SHREEJIT+DAS;Full+Stack+Developer;React+%7C+JAVA+%7C+Node.js+%7C+TypeScript;Data+Analytics+Enthusiast;" alt="Shreejit Das | Full Stack Developer | React, Java, Node.js and TypeScript | Data Analytics Enthusiast" />
+<!-- PROFILE BANNER -->
+
+<img
+  src="./Shreejit_Das_Banner_8K.webp"
+  width="100%"
+  alt="Shreejit Das | Aspiring Backend Developer"
+/>
 
 <!-- PROJECT MAP - AUTOMATIC LIGHT & DARK MODE -->
 
