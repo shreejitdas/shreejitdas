@@ -60,11 +60,18 @@ CREATIVE TECHNOLOGIST | FUTURE JAVA BACKEND ENGINEER<br><br>
   <a href="https://github.com/shreejitdas/TO-DO"><img src="https://img.shields.io/github/commit-activity/t/shreejitdas/TO-DO?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;label=TO-DO&amp;labelColor=24292f&amp;color=1a7f37" alt="To Do commit count" /></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/shreejitdas#gh-light-mode-only"><img width="100%" src="./assets/snake-light.svg" alt="Shreejit's GitHub contribution snake" /></a>
-  <a href="https://github.com/shreejitdas#gh-dark-mode-only"><img width="100%" src="./assets/snake-dark.svg" alt="Shreejit's GitHub contribution snake" /></a>
-</p>
+<!-- SNAKE ANIMATION - LIGHT & DARK MODE -->
 
+<div align="center">
+  <a href="https://github.com/shreejitdas#gh-light-mode-only">
+    <img width="100%" src="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake.svg" alt="Light Snake Animation" />
+  </a>
+  <a href="https://github.com/shreejitdas#gh-dark-mode-only">
+    <img width="100%" src="https://profile-readme-generator.com/assets/snake.svg" alt="Dark Snake Animation" />
+  </a>
+</div>
+
+---
 ---
 
 
