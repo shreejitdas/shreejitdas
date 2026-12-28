@@ -3,11 +3,10 @@
 <!-- PROFILE BANNER -->
 
 <img
-  src="./Shreejit_Das_Banner_8K.webp"
+  src="./Shreejit_Das_Banner_8K.png"
   width="100%"
   alt="Shreejit Das | Aspiring Backend Developer"
 />
-
 <!-- PROJECT MAP - AUTOMATIC LIGHT & DARK MODE -->
 
 <p align="center">
