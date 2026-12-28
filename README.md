@@ -81,13 +81,7 @@ CREATIVE TECHNOLOGIST | FUTURE JAVA BACKEND ENGINEER<br><br>
 
 </p>
 
-### 📊 Repository Commits
 
-<p align="center">
-  <a href="https://github.com/shreejitdas/MUSIC-PLAYER"><img src="https://img.shields.io/github/commit-activity/t/shreejitdas/MUSIC-PLAYER?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;label=MUSIC-PLAYER&amp;labelColor=24292f&amp;color=1a7f37" alt="Music Player commit count" /></a>
-  &nbsp;
-  <a href="https://github.com/shreejitdas/TO-DO"><img src="https://img.shields.io/github/commit-activity/t/shreejitdas/TO-DO?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;label=TO-DO&amp;labelColor=24292f&amp;color=1a7f37" alt="To Do commit count" /></a>
-</p>
 
 <!-- SNAKE ANIMATION - LIGHT & DARK MODE -->
 
