@@ -73,12 +73,9 @@ CREATIVE TECHNOLOGIST | FUTURE JAVA BACKEND ENGINEER<br><br>
 <p align="center">
 
   <a href="https://github.com/shreejitdas/MUSIC-PLAYER">
-    <img src="https://img.shields.io/github/commit-activity/t/shreejitdas/MUSIC-PLAYER?style=for-the-badge&logo=github&logoColor=white&label=MUSIC-PLAYER&labelColor=121216&color=B30921" />
-  </a>
-
-  &nbsp;
-
-  <a href="https://github.com/shreejitdas/TO-DO">
+    <img src="https://img.shields.io/github/commit-activity/t/shreejitdas/MUSIC-PLAYER?style=for-the-badge&logo=github&logoColor=white&label=MUSIC-PLAYER&labelColor=121216&color=B30921" /></a>
+    &nbsp;
+     <a href="https://github.com/shreejitdas/TO-DO">
     <img src="https://img.shields.io/github/commit-activity/t/shreejitdas/TO-DO?style=for-the-badge&logo=github&logoColor=white&label=TO-DO&labelColor=121216&color=B30921" />
   </a>
 
