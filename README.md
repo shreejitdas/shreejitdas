@@ -31,7 +31,7 @@
 
 # About Me:
 
-CREATIVE TECHNOLOGIST | FUTURE JAVA BACKEND ENGINEER<br><br>
+CREATIVE • CURIOUS • CONFIDENT | FUTURE JAVA BACKEND ENGINEER<br><br>
 • Creative Director @ FIEM ACM Student Chapter<br>
 • B.Tech CSE '28<br>
 • Aspiring Java Backend Developer<br>
