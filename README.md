@@ -51,15 +51,22 @@ CREATIVE TECHNOLOGIST | FUTURE JAVA BACKEND ENGINEER<br><br>
 ![GitHub contribution streak](https://streak-stats.demolab.com/?user=shreejitdas&theme=shadow_green&hide_border=false)<br/>
 ![Most used languages](https://github-readme-stats.shion.dev/api/top-langs/?username=shreejitdas&theme=shadow_green&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
 
-### Top Contributed Repo :
 
-![Top repositories by contributions](https://github-contributor-stats.vercel.app/api?username=shreejitdas&limit=5&theme=shadow_green&combine_all_yearly_contributions=true)
+### 📊 Repository Commits
 
-<!-- Snake Game Repo View -->
+<p align="center">
+  <a href="https://github.com/shreejitdas/MUSIC-PLAYER"><img src="https://img.shields.io/github/commit-activity/t/shreejitdas/MUSIC-PLAYER?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;label=MUSIC-PLAYER&amp;labelColor=24292f&amp;color=1a7f37" alt="Music Player commit count" /></a>
+  &nbsp;
+  <a href="https://github.com/shreejitdas/TO-DO"><img src="https://img.shields.io/github/commit-activity/t/shreejitdas/TO-DO?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;label=TO-DO&amp;labelColor=24292f&amp;color=1a7f37" alt="To Do commit count" /></a>
+</p>
 
-<img src="https://profile-readme-generator.com/assets/snake.svg" alt="Snake animation" />
+<p align="center">
+  <a href="https://github.com/shreejitdas#gh-light-mode-only"><img width="100%" src="./assets/snake-light.svg" alt="Shreejit's GitHub contribution snake" /></a>
+  <a href="https://github.com/shreejitdas#gh-dark-mode-only"><img width="100%" src="./assets/snake-dark.svg" alt="Shreejit's GitHub contribution snake" /></a>
+</p>
 
 ---
+
 
 # Connect With Me
 
