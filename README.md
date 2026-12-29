@@ -84,15 +84,9 @@
 
 <!-- SNAKE ANIMATION - LIGHT & DARK MODE -->
 
-<div align="center">
-  <a href="https://github.com/shreejitdas#gh-light-mode-only">
-    <img width="100%" src="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake.svg" alt="Light Snake Animation" />
-  </a>
-  <a href="https://github.com/shreejitdas#gh-dark-mode-only">
-    <img width="100%" src="https://profile-readme-generator.com/assets/snake.svg" alt="Dark Snake Animation" />
-  </a>
-</div>
-
+<p align="center">
+  <img src="./red-snake.svg" width="100%" alt="Red Snake Animation" />
+</p>
 ---
 ---
 
