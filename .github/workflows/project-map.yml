@@ -1,0 +1,267 @@
+name: Update project map
+
+on:
+  push:
+    paths:
+      - '.github/workflows/project-map.yml'
+      - 'project-map-red.svg'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *' # Once an hour, at minute 17 UTC.
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-project-map
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the profile
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Generate both maps and install the README block
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=commonjs <<'PROJECT_MAP_JS'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const owner = process.env.GITHUB_REPOSITORY_OWNER;
+          const dir = 'assets/project-map';
+          const includeForks = false;
+          const lower = input => input.toLowerCase();
+          const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+            .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
+          const short = (s,n) => s.length <= n ? s : s.slice(0,n-1)+'…';
+
+          // Query every page of public repositories. A new repo needs neither stars nor a first commit.
+          async function listProjects() {
+            const seen = new Map();
+            let profileFound = false;
+            for (let page=1; ; page++) {
+              const url = new URL('https://api.github.com/users/'+encodeURIComponent(owner)+'/repos');
+              url.search = new URLSearchParams({type:'owner',sort:'created',direction:'desc',per_page:100,page});
+              const response = await fetch(url, {
+                headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+process.env.GH_TOKEN},
+                signal:AbortSignal.timeout(30000)
+              });
+              assert(response.ok, 'GitHub returned HTTP '+response.status+'. No map changes saved.');
+              const rows = await response.json();
+              assert(Array.isArray(rows),'Expected an array of repositories');
+              let newIDs = 0;
+              for (const row of rows) {
+                assert(Number.isSafeInteger(row.id) && row.name && row.owner?.login,'Incomplete repository response');
+                if (seen.has(row.id)) continue;
+                newIDs++;
+                seen.set(row.id,null);
+                if (lower(row.owner.login)!==lower(owner) || row.private!==false ||
+                    (row.visibility && row.visibility!=='public')) continue;
+                if (lower(row.name)===lower(owner)) {profileFound=true;continue;}
+                if (!includeForks && row.fork) continue;
+                assert(Number.isSafeInteger(row.stargazers_count) && row.stargazers_count>=0);
+                const created = Date.parse(row.created_at);
+                assert(Number.isFinite(created),'Invalid creation date');
+                seen.set(row.id, {id:row.id,created,name:row.name,stars:row.stargazers_count,
+                  lang:row.language||'Unspecified',topics:row.topics||[]});
+              }
+              if (rows.length<100) break;
+              assert(newIDs,'GitHub returned a repeated page');
+            }
+            assert(profileFound,'The public profile repository was missing from the response. Keeping the current map.');
+            return Array.from(seen.values()).filter(Boolean).sort((a,b)=>b.created-a.created || b.id-a.id);
+          }
+
+          function readAvatar() {
+            for (const file of ['project-map-red.svg', dir+'/dark.svg', dir+'/light.svg']) {
+              if (!fs.existsSync(file)) continue;
+              const match = fs.readFileSync(file,'utf8').match(/data:image\/png;base64,([A-Za-z0-9+/=]+)/);
+              if (match && Buffer.from(match[1],'base64').subarray(0,8).toString('hex')==='89504e470d0a1a0a') return match[1];
+            }
+            throw Error('Keep the original project-map-red.svg with the embedded avatar beside README.md.');
+          }
+
+          // Both links and images carry GitHub theme markers so a manually chosen GitHub theme works too.
+          function snippet() {
+            return ['<!-- PROJECT MAP START -->','<p align="center">',
+              ...['light','dark'].map(mode=>
+                '  <a href="https://github.com/'+owner+'?tab=repositories#gh-'+mode+'-mode-only"><img width="100%" src="./'+dir+'/'+mode+'.svg#gh-'+mode+'-mode-only" alt="Project map of '+owner+' on GitHub" /></a>'),
+              '</p>','<!-- PROJECT MAP END -->'].join('\n');
+          }
+
+          // Replace only the known project map blocks. Leave the rest of the profile untouched.
+          function installMap(readme) {
+            if (readme.includes('<!-- PROJECT MAP START -->') && readme.includes('<!-- PROJECT MAP END -->')
+                && ['dark','light'].every(m=>readme.includes(dir+'/'+m+'.svg'))) return readme;
+            const candidates = [...readme.matchAll(/<p\b[^>]*>(?:(?!<p\b|<\/p>)[\s\S])*?<\/p>/gi)];
+            const match = re => candidates.filter(m=>re.test(m[0]));
+            const old = match(/gitskins\.com\/api\/section\/map-graph\?/i);
+            const key = match(/gitskins\.com\/api\/section\/map-legend\?/i);
+            const single = match(/src\s*=\s*["'](?:\.\/)?project-map-red\.svg["']/i);
+            let parts = [];
+            if (old.length===1 && key.length===1 && single.length===0) {
+              parts = [old[0],key[0]];
+              const gap=readme.slice(parts[0].index+parts[0][0].length,parts[1].index);
+              assert(parts[0].index<parts[1].index && /^\s*(?:<!--\s*PROJECT MAP LEGEND\s*-->)?\s*$/i.test(gap),
+                'Check the content between the map and its legend before installing.');
+            } else if (single.length===1 && !old.length && !key.length) parts = [single[0]];
+            if (!parts.length || !parts.every(([s])=>(
+                (s.match(/<img\b/gi)||[]).length===1 &&
+                !s.replace(/<\/?(?:p|a|picture|source|img)\b[^>]*>/gi,'').trim()
+              ))) {
+              throw Error('Cannot safely identify the old map. Replace it with the supplied README block and run again.');
+            }
+            const before = readme.slice(0,parts[0].index)
+              .replace(/<!--\s*PROJECT MAP(?: - AUTOMATIC LIGHT & DARK MODE)?\s*-->\s*$/i,'');
+            const after = readme.slice(parts.at(-1).index+parts.at(-1)[0].length);
+            const nl=readme.includes('\r\n')?'\r\n':'\n';
+            return before+(before && !before.endsWith(nl+nl)?nl:'')+snippet().replaceAll('\n',nl)+after;
+          }
+
+          function draw(projects,avatar,mode) {
+            const dark=mode==='dark';
+            const bg=dark?'#0d1117':'#ffffff', ink=dark?'#f0f6fc':'#1f2328', gray=dark?'#a2adbb':'#536171';
+            const red=dark?'#ff2038':'#ed102f', accent=dark?'#ff5366':'#b50926', edge=dark?'#363c49':'#d1d9e0';
+            const palette=dark?[red,'#ff9aaa','#df4467','#ffd7da','#bf3858','#fb786d']:
+              [red,'#970528','#c63260','#e6627a','#88104c','#ba503e'];
+            // The newest six form the central graph. All other projects continue in rows underneath.
+            const primary=projects.slice(0,6), rest=projects.slice(6);
+            const languages=[...new Set(primary.map(p=>p.lang))].sort((a,b)=>
+              Number(b==='JavaScript')-Number(a==='JavaScript') || a.localeCompare(b));
+            const colorFor=lang=>palette[Math.max(0,languages.indexOf(lang))];
+            const slots=[[724,207],[724,426],[376,207],[376,426],[960,313],[140,313]];
+            const max=projects.reduce((n,p)=>Math.max(n,p.stars),1);
+            const nodes=primary.map((p,i)=>({...p,x:slots[i][0],y:slots[i][1],
+              r:+(17+43*Math.sqrt(p.stars/max)).toFixed(1),color:colorFor(p.lang)}));
+            const cols=3;
+            const W=1100,H=rest.length?652+Math.ceil(rest.length/cols)*75:581;
+            const cx=550,cy=314;
+            const art=[];
+            const add=s=>art.push(s);
+            const text=(x,y,s,size,color,weight=400,extra='')=>add(
+              `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" ${extra}>${esc(s)}</text>`);
+            const dot=(x,y,r,fill,extra='')=>add(`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`);
+            const center='text-anchor="middle"';
+            const fit=(s,px,size)=>s.length*size*.62>px?' textLength="'+px+'" lengthAdjust="spacingAndGlyphs"':'';
+            const meta=p=>p.name+' · '+p.lang+' · '+p.stars+(p.stars===1?' star':' stars');
+            add(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title desc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+          <title id="title">${esc(owner)} · Project map</title>
+          <desc id="desc">${esc(projects.map(meta).join('. '))}</desc>
+          <defs>
+          <clipPath id="portrait"><circle cx="${cx}" cy="${cy}" r="56"/></clipPath>
+            <path id="star" d="M0 -6.8 2 -2.1 7 -1.7 3.2 1.6 4.4 6.6 0 3.9 -4.4 6.6 -3.2 1.6 -7 -1.7 -2 -2.1Z"/>
+            <g id="javascript">
+              <rect width="68" height="68" fill="#17191f"/>
+              <path d="M36 32H29V53C29 56.7 27.8 57.9 25.1 57.9C22.8 57.9 21.7 56.3 20.6 54.3L15.1 57.7C17.1 61.8 20.8 64.1 25.5 64.1C32.4 64.1 36 60.6 36 53.1ZM62 37C59.5 32.9 56.5 31.4 51.7 31.4C45.5 31.4 41.4 35.1 41.4 40.4C41.4 46.2 45 48.6 50.5 50.9C54.6 52.7 56.5 53.7 56.5 55.9C56.5 57.8 54.8 58.7 52.2 58.7C48.8 58.7 47 57.1 45.4 54.5L39.8 57.7C42.2 62.1 46.2 64.6 52.2 64.6C58.7 64.6 63.4 61.3 63.4 55.5C63.4 49.7 59.9 47.2 53.9 44.7C49.7 43 48.3 42 48.3 40.1C48.3 38.4 49.6 37.2 51.6 37.2C53.7 37.2 55.1 38.1 56.5 40.3Z"/>
+            </g>
+          </defs>
+          <style>
+          .halo{animation:breathe 3.8s ease-in-out infinite}
+          @keyframes breathe{0%,100%{opacity:.13}50%{opacity:.27}}
+          .signal{stroke-dasharray:4 28;animation:flow 3.5s linear infinite}
+          @keyframes flow{to{stroke-dashoffset:-64}}
+          @media (prefers-reduced-motion:reduce){.halo,.signal{animation:none}}
+          </style>
+          <rect width="100%" height="100%" fill="${bg}"/>`);
+            text(16,29,'PROJECT MAP',15,accent,650,'font-family="ui-monospace,Consolas,monospace" letter-spacing="2.5"');
+            text(1082,29,projects.length+(projects.length===1?' public project':' public projects'),16,gray,550,'text-anchor="end"');
+            text(15,69,'Everything I build, and how it connects',33,ink,750,'letter-spacing="-1.15"');
+            text(16,101,'Larger circles have more stars. Red lines connect projects that share a language or topic.',18,gray);
+            for(const n of nodes) add(`<path d="M${cx} ${cy} L${n.x} ${n.y}" stroke="${edge}" stroke-width="1.6"/>`);
+            for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++) {
+              const a=nodes[i],b=nodes[j];
+              if(!(a.lang===b.lang && a.lang!=='Unspecified') && !a.topics.some(t=>b.topics.includes(t))) continue;
+              let d=`M${a.x} ${a.y} `;
+              if(a.x===b.x){
+                const k=a.x>cx?150:-150;
+                d+=`C${a.x+k} ${a.y+10} ${b.x+k} ${b.y-10} ${b.x} ${b.y}`;
+              } else if(a.y===b.y) {
+                const k=a.y<250?110:a.y>390?530:106;
+                d+=`Q${cx} ${k} ${b.x} ${b.y}`;
+              } else d+=`L${b.x} ${b.y}`;
+              add(`<path d="${d}" fill="none" stroke="${red}" stroke-opacity="${nodes.length<=3 ? .58 : .34}" stroke-width="1.8"/>`);
+              if(nodes.length<=3) add(`<path d="${d}" fill="none" stroke="${accent}" stroke-width="2.3" stroke-linecap="round" class="signal"/>`);
+            }
+            dot(cx,cy,75,bg,`stroke="${red}" stroke-width="1.6" stroke-opacity=".5"`);
+            add(`<image x="${cx-56}" y="${cy-56}" width="112" height="112" clip-path="url(#portrait)" xlink:href="data:image/png;base64,${avatar}"/>`);
+            if(!nodes.length) text(cx,445,'No public projects yet',20,gray,500,center);
+            for(const p of nodes){
+              const {x,y,r,color,lang}=p;
+              add(`<g data-project="${esc(p.name)}"><title>${esc(meta(p))}</title>`);
+              dot(x,y,r+7,color,'class="halo" opacity=".16"');
+              dot(x,y,r,color);
+              if(lang==='JavaScript' && r>=23){
+                const s=r/63;
+                add(`<use xlink:href="#javascript" fill="${color}" transform="translate(${x-34*s} ${y-34*s}) scale(${s})"/>`);
+              } else if(r>28 && lang!=='Unspecified'){
+                const abbr=({TypeScript:'TS',Python:'Py',Java:'Java',JavaScript:'JS',HTML:'HTML',Kotlin:'Kt',Rust:'Rust',Swift:'Sw',Dart:'Dart',Shell:'SH'})[lang]||lang.slice(0,3);
+                text(x,y+.16*r,abbr,Math.round(r*.43),color===red||!dark?'#ffffff':'#19151b',750,center);
+              }
+              const name=short(p.name,21),font=name.length>14?15:18,Y=y+r+26;
+              add(`<g stroke="${bg}" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill">`);
+              text(x,Y,name,font,ink,650,center+fit(name,186,font));
+              const digits=p.stars.toLocaleString('en-US'), off=x-5-digits.length*4.6;
+              add(`<use xlink:href="#star" x="${off}" y="${Y+16}" fill="${gray}"/>`);
+              text(off+13,Y+21,digits,15,gray,500,'font-family="ui-monospace,Consolas,monospace"');
+              add('</g></g>');
+            }
+            languages.forEach((lang,i)=>{
+              const x=21+i*178, label=short(lang,16);
+              dot(x,557,5.5,colorFor(lang));
+              text(x+14,562,label,15,ink,500,fit(label,142,15));
+            });
+            if(rest.length){
+              add(`<path d="M16 587H1084" stroke="${edge}"/>`);
+              text(16,620,'Earlier projects',22,ink,700);
+              text(1081,619,'Newest first',15,gray,500,'text-anchor="end"');
+            }
+            rest.forEach((p,i)=>{
+              const x=32+(i%cols)*360,y=665+Math.floor(i/cols)*75;
+              add(`<g data-project="${esc(p.name)}"><title>${esc(meta(p))}</title>`);
+              if(i+cols<rest.length) add(`<path d="M${x} ${y}v75" stroke="${edge}" stroke-width="1.6"/>`);
+              dot(x,y,5+7*Math.sqrt(p.stars/max),colorFor(p.lang));
+              const name=short(p.name,32), detail=short(p.lang,18)+'  ·  '+p.stars.toLocaleString('en-US')+(p.stars===1?' star':' stars');
+              text(x+24,y-1,name,17,ink,600,fit(name,295,17));
+              text(x+24,y+21,detail,15,gray,450,fit(detail,295,15));
+              add('</g>');
+            });
+            add('</svg>');
+            return art.join('\n')+'\n';
+          }
+
+          async function run(){
+            assert(owner && process.env.GITHUB_REPOSITORY && lower(process.env.GITHUB_REPOSITORY)===lower(owner+'/'+owner),
+                   'Install the workflow in your profile repository.');
+            const before=fs.readFileSync('README.md','utf8');
+            const after=installMap(before);
+            const avatar=readAvatar();
+            const projects=await listProjects();
+            const light=draw(projects,avatar,'light'),dark=draw(projects,avatar,'dark');
+            fs.mkdirSync(dir,{recursive:true});
+            fs.writeFileSync(dir+'/light.svg',light);
+            fs.writeFileSync(dir+'/dark.svg',dark);
+            if (before!==after) fs.writeFileSync('README.md',after);
+            console.log('Rendered '+projects.length+' public projects in both themes.');
+          }
+          run().catch(error=>{console.error(error.message);process.exitCode=1;});
+          PROJECT_MAP_JS
+
+      - name: Publish the project map if it changed
+        run: |
+          git add -- README.md assets/project-map/light.svg assets/project-map/dark.svg
+          if git diff --cached --quiet; then
+            echo "The project map is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update project map for both GitHub themes' -- README.md assets/project-map/light.svg assets/project-map/dark.svg
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
