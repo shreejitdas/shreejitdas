@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="36.8" viewBox="0 0 250 50" role="img">
+  <title>Buy Me a Coffee</title>
+  <g transform="translate(4 6)" stroke="#ff2038" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+    <path d="M3 7l2-5h21l2 5M1 7h29v5H1zM4 12l3.2 25h16.6L27 12"/>
+    <path d="M5.5 19Q10 15.5 16 18T26 18L24.5 29Q19 31 15 29T6.5 29Z" stroke="none" fill="#ff2038"/>
+  </g>
+  <text x="48" y="32" fill="#ff2038" font-family="Arial, Liberation Sans, sans-serif" font-weight="800" font-size="18" letter-spacing="1.65">BUY ME A COFFEE</text>
+</svg>

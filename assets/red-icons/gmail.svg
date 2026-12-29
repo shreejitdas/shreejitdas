@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" role="img">
+  <title>Gmail</title>
+  <g fill="#ff2038" transform="translate(25 25)">
+    <path d="M-24-12a5 5 0 0 1 8-4L0-4 16-16a5 5 0 0 1 8 4v6L0 12-24-6z"/>
+    <path d="M-24-3l10 7.5V18h-6a4 4 0 0 1-4-4zM24-3L14 4.5V18h6a4 4 0 0 0 4-4z"/>
+  </g>
+</svg>

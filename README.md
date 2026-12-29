@@ -80,15 +80,15 @@
 # Connect With Me
 
 <p align="center">
-  <a href="https://github.com/shreejitdas"><img src="https://skillicons.dev/icons?i=github" height="50" alt="GitHub" /></a>
-  <a href="https://www.linkedin.com/in/shreejitdas/"><img src="https://skillicons.dev/icons?i=linkedin" height="50" alt="LinkedIn" /></a>
-  <a href="mailto:dasshreejit330@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" height="50" alt="Email Shreejit" /></a>
+  <a href="https://github.com/shreejitdas"><img src="./assets/red-icons/github.svg" height="50" alt="GitHub" /></a>
+  <a href="https://www.linkedin.com/in/shreejitdas/"><img src="./assets/red-icons/linkedin.svg" height="50" alt="LinkedIn" /></a>
+  <a href="mailto:dasshreejit330@gmail.com"><img src="./assets/red-icons/gmail.svg" height="50" alt="Email Shreejit" /></a>
 </p>
 
 ---
 
 ## You can help me by Donating
 
-[![BuyMeACoffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/shreejitdas)
+[![BuyMeACoffee](./assets/red-icons/coffee.svg)](https://buymeacoffee.com/shreejitdas)
 
 </div>
