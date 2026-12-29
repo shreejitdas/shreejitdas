@@ -15,21 +15,27 @@
 </p>
 <!-- PROJECT MAP END -->
 
-# About Me:
-• CURIOUS • CONFIDENT | ASPIRING JAVA BACKEND ENGINEER<br><br>
-• Creative Director @ FIEM ACM Student Chapter<br>
-• B.Tech CSE '28<br>
-• Aspiring Java Backend Developer<br>
-• Full Stack Development<br>
-• React · Node.js · Java<br>
-• Creative Strategy & Community Building
-
-[![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?logo=Facebook&logoColor=white)](https://www.facebook.com/shreejit.das.official/)
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://www.instagram.com/ishreejit/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shreejitdas/)
-[![Pinterest](https://img.shields.io/badge/Pinterest-%23E60023.svg?logo=Pinterest&logoColor=white)](https://in.pinterest.com/shreejit06/)
-[![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/dev_shreejit)
-[![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?logo=YouTube&logoColor=white)](https://www.youtube.com/@dev_shreejit)
+<!-- ABOUT ME START -->
+<div align="left">
+  <h1 align="left"><img src="./assets/about-me/code.svg" width="34" align="middle" alt="" /> About Me</h1>
+  <img align="right" src="./assets/about-me/shreejit.webp" width="24%" alt="Shreejit Das in a black hoodie with a red lining" />
+  <p align="left"><strong>Curious</strong> &nbsp;<img src="./assets/about-me/slash.svg" width="16" align="middle" alt="/" />&nbsp; <strong>Confident</strong> &nbsp;<img src="./assets/about-me/slash.svg" width="16" align="middle" alt="/" />&nbsp; <strong>Creative</strong></p>
+  <p align="left"><img src="./assets/about-me/terminal.svg" width="20" align="middle" alt="" />&nbsp; I’m <strong>Shreejit Das</strong>, an aspiring <strong>Java backend engineer</strong>.</p>
+  <p align="left"><img src="./assets/about-me/education.svg" width="20" align="middle" alt="" />&nbsp; B.Tech in Computer Science &amp; Engineering at <strong>FIEM</strong> · Class of 2028</p>
+  <p align="left"><img src="./assets/about-me/layers.svg" width="20" align="middle" alt="" />&nbsp; I build full-stack projects with <strong>React, Node.js and Java</strong>.</p>
+  <p align="left"><img src="./assets/about-me/design.svg" width="20" align="middle" alt="" />&nbsp; I’m the <strong>Creative Director</strong> of the FIEM ACM Student Chapter.</p>
+  <p align="left"><img src="./assets/about-me/community.svg" width="20" align="middle" alt="" />&nbsp; I bring students together through tech events like <strong>Hackspire 26</strong>.</p>
+  <p align="left">
+    <a href="https://www.facebook.com/shreejit.das.official/"><img src="./assets/about-me/facebook.svg" width="26" align="middle" alt="Facebook" /></a>&nbsp;&nbsp;&nbsp;
+    <a href="https://www.instagram.com/ishreejit/"><img src="./assets/about-me/instagram.svg" width="26" align="middle" alt="Instagram" /></a>&nbsp;&nbsp;&nbsp;
+    <a href="https://www.linkedin.com/in/shreejitdas/"><img src="./assets/about-me/linkedin.svg" width="26" align="middle" alt="LinkedIn" /></a>&nbsp;&nbsp;&nbsp;
+    <a href="https://in.pinterest.com/shreejit06/"><img src="./assets/about-me/pinterest.svg" width="26" align="middle" alt="Pinterest" /></a>&nbsp;&nbsp;&nbsp;
+    <a href="https://x.com/dev_shreejit"><img src="./assets/about-me/x.svg" width="26" align="middle" alt="X" /></a>&nbsp;&nbsp;&nbsp;
+    <a href="https://www.youtube.com/@dev_shreejit"><img src="./assets/about-me/youtube.svg" width="26" align="middle" alt="YouTube" /></a>
+  </p>
+  <br clear="both" />
+</div>
+<!-- ABOUT ME END -->
 
 # 💻 Tech Stack:
 
