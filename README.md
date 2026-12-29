@@ -7,27 +7,13 @@
   width="100%"
   alt="Shreejit Das | Aspiring Backend Developer"
 />
-<!-- PROJECT MAP - AUTOMATIC LIGHT & DARK MODE -->
 
+<!-- PROJECT MAP START -->
 <p align="center">
-  <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=shreejitdas">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/map-graph?username=shreejitdas&amp;avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F309798738%3Fu%3D62b142a4608f98bcc27828a252f6160409cc4da1%26v%3D4&amp;mode=dark&amp;v=2026-11-11" />
-      <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/map-graph?username=shreejitdas&amp;avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F309798738%3Fu%3D62b142a4608f98bcc27828a252f6160409cc4da1%26v%3D4&amp;mode=light&amp;v=2026-11-11" />
-      <img src="https://www.gitskins.com/api/section/map-graph?username=shreejitdas&amp;avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F309798738%3Fu%3D62b142a4608f98bcc27828a252f6160409cc4da1%26v%3D4&amp;mode=light&amp;v=2026-11-11" width="100%" alt="A map of Shreejit Das's projects" />
-    </picture>
-  </a>
+  <a href="https://github.com/shreejitdas?tab=repositories#gh-light-mode-only"><img width="100%" src="./assets/project-map/light.svg#gh-light-mode-only" alt="Project map of shreejitdas on GitHub" /></a>
+  <a href="https://github.com/shreejitdas?tab=repositories#gh-dark-mode-only"><img width="100%" src="./assets/project-map/dark.svg#gh-dark-mode-only" alt="Project map of shreejitdas on GitHub" /></a>
 </p>
-
-<!-- PROJECT MAP LEGEND -->
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/map-legend?username=shreejitdas&amp;mode=dark&amp;v=2026-11-11" />
-    <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/map-legend?username=shreejitdas&amp;mode=light&amp;v=2026-11-11" />
-    <img src="https://www.gitskins.com/api/section/map-legend?username=shreejitdas&amp;mode=light&amp;v=2026-11-11" width="100%" alt="Languages on the map" />
-  </picture>
-</p>
+<!-- PROJECT MAP END -->
 
 # About Me:
 • CURIOUS • CONFIDENT | ASPIRING JAVA BACKEND ENGINEER<br><br>
