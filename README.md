@@ -37,7 +37,7 @@
 </div>
 <!-- ABOUT ME END -->
 
-# 💻 Tech Stack:
+<h2 align="center"> 💻 Tech Stack</h2>
 
 <img src="https://skillicons.dev/icons?i=react,nextjs,nodejs,typescript,javascript,express,nestjs,mongodb,mysql,docker,aws,git,linux,tailwind,flutter,firebase,java,python,vercel,cloudflare&amp;perline=10" alt="React, Next.js, Node.js, TypeScript, JavaScript, Express, NestJS, MongoDB, MySQL, Docker, AWS, Git, Linux, Tailwind CSS, Flutter, Firebase, Java, Python, Vercel and Cloudflare" />
 
