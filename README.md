@@ -83,17 +83,23 @@
 ---
 
 
-# Connect With Me
+<h2 align="center">Connect With Me</h2>
 
 <p align="center">
-  <a href="https://github.com/shreejitdas"><img src="./assets/red-icons/github.svg" height="50" alt="GitHub" /></a>
-  <a href="https://www.linkedin.com/in/shreejitdas/"><img src="./assets/red-icons/linkedin.svg" height="50" alt="LinkedIn" /></a>
-  <a href="mailto:dasshreejit330@gmail.com"><img src="./assets/red-icons/gmail.svg" height="50" alt="Email Shreejit" /></a>
+  <a href="https://github.com/shreejitdas">
+    <img src="./assets/red-icons/github.svg" height="50" alt="GitHub" />
+  </a>
+  &emsp;&emsp;
+  <a href="https://www.linkedin.com/in/shreejitdas/">
+    <img src="./assets/red-icons/linkedin.svg" height="50" alt="LinkedIn" />
+  </a>
+  &emsp;&emsp;
+  <a href="mailto:dasshreejit330@gmail.com">
+    <img src="./assets/red-icons/gmail.svg" height="50" alt="Gmail" />
+  </a>
 </p>
 
----
-
-## You can help me by Donating
+<h2 align="center">You can help me by Donating</h2>
 
 [![BuyMeACoffee](./assets/red-icons/coffee.svg)](https://buymeacoffee.com/shreejitdas)
 
