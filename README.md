@@ -41,7 +41,7 @@
 
 <img src="https://skillicons.dev/icons?i=react,nextjs,nodejs,typescript,javascript,express,nestjs,mongodb,mysql,docker,aws,git,linux,tailwind,flutter,firebase,java,python,vercel,cloudflare&amp;perline=10" alt="React, Next.js, Node.js, TypeScript, JavaScript, Express, NestJS, MongoDB, MySQL, Docker, AWS, Git, Linux, Tailwind CSS, Flutter, Firebase, Java, Python, Vercel and Cloudflare" />
 
-# 📊 GitHub Stats:
+
 
 <h2 align="center">GitHub Stats</h2>
 
